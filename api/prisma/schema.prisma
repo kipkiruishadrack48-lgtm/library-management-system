@@ -1,4 +1,5 @@
 
+
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -20,19 +21,22 @@ model Genre {
 }
 
 model Book {
-  id        Int      @id @default(autoincrement())
-  title     String
-  author    String
-  year      Int?
-  genreId   Int
-  createdAt DateTime @default(now())
-  genre     Genre    @relation(fields: [genreId], references: [id])
+  id          Int      @id @default(autoincrement())
+  title       String
+  author      String
+  isbn        String?  @unique
+  totalCopies Int      @default(1)
+  year        Int?
+  genreId     Int
+  createdAt   DateTime @default(now())
+  genre       Genre    @relation(fields: [genreId], references: [id])
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  name      String
-  email     String   @unique
-  role      Role     @default(PATRON)
-  createdAt DateTime @default(now())
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String?
+  role         Role     @default(PATRON)
+  createdAt    DateTime @default(now())
 }

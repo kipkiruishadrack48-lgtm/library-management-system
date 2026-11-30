@@ -1,63 +1,67 @@
-
 import {
   Controller,
   Get,
   Post,
-  Put,
+  Patch,
   Delete,
   Param,
   ParseIntPipe,
   Body,
+  Query,
+  UseGuards,
 } from '@nestjs/common';
+
 import { BooksService } from './books.service';
+import { CreateBookDto } from './dto/create-book.dto';
+import { UpdateBookDto } from './dto/update-book.dto';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { RolesGuard } from '../auth/roles.guard';
+import { Roles } from '../auth/roles.decorator';
 
 @Controller('books')
 export class BooksController {
   constructor(private readonly booksService: BooksService) {}
 
-  // Get all books
   @Get()
-  findAll() {
-    return this.booksService.findAll();
+  findAll(
+    @Query('genreId') genreId?: string,
+    @Query('search') search?: string,
+    @Query('page') page?: string,
+    @Query('limit') limit?: string,
+  ) {
+    return this.booksService.findAll({
+      genreId: genreId ? Number(genreId) : undefined,
+      search,
+      page: page ? Number(page) : 1,
+      limit: limit ? Number(limit) : 10,
+    });
   }
 
-  // Get one book by ID
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.booksService.findOne(id);
   }
 
-  // Create a new book
   @Post()
-  create(
-    @Body()
-    data: {
-      title: string;
-      author: string;
-      year: number;
-      genreId: number;
-    },
-  ) {
-    return this.booksService.create(data);
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('LIBRARIAN')
+  create(@Body() createBookDto: CreateBookDto) {
+    return this.booksService.create(createBookDto);
   }
 
-  // Update an existing book
-  @Put(':id')
+  @Patch(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('LIBRARIAN')
   update(
     @Param('id', ParseIntPipe) id: number,
-    @Body()
-    data: {
-      title?: string;
-      author?: string;
-      year?: number;
-      genreId?: number;
-    },
+    @Body() updateBookDto: UpdateBookDto,
   ) {
-    return this.booksService.update(id, data);
+    return this.booksService.update(id, updateBookDto);
   }
 
-  // Delete a book
   @Delete(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('LIBRARIAN')
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.booksService.remove(id);
   }
