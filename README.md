@@ -1,24 +1,133 @@
 # Library Management System
 
-A Library Management API built with NestJS, Prisma ORM 7, TypeScript and PostgreSQL.
+A full-stack Library Management System built with NestJS, Prisma ORM 7, TypeScript, PostgreSQL, React, and Vite.
+
+The system provides library catalog management, user authentication, borrow request tracking, study-space booking, late-return fine calculation, and librarian administration.
 
 ## Technologies
+
+### Backend
 - NestJS 12
 - Prisma ORM 7
 - PostgreSQL
 - TypeScript
+- Jest
+
+### Frontend
+- React
+- Vite
+- JavaScript
+- CSS
 
 ## Project Structure
 
-The backend application is located in the `api/` directory.
+The project is organized into backend and frontend applications.
 
-- `api/prisma/schema.prisma` - Defines the Role enum, User, Genre and Book models.
-- `api/prisma/seed.ts` - Populates the database with four genres and sixteen books.
-- `api/src/prisma/prisma.service.ts` - Manages the Prisma database connection.
-- `api/.env.example` - Contains database connection placeholders.
+### Backend (`api/`)
+
+- `api/prisma/schema.prisma` - Defines database models, relationships, and enums.
+- `api/prisma/seed.ts` - Populates the database with sample genres and books.
 - `api/prisma/migrations/` - Contains database migration history.
+- `api/src/prisma/prisma.service.ts` - Manages the Prisma database connection.
+- `api/src/borrow-requests/` - Handles borrow requests, status updates, and fine calculations.
+- `api/src/bookings/` - Handles study-space bookings and booking conflict detection.
+- `api/.env.example` - Provides environment variable placeholders.
 
-## Schema Decisions
+### Frontend (`client/`)
+
+Contains the React application, including the library catalog, user features, and administrative interfaces.
+
+## Main Features
+
+### 1. Library Catalog
+- View available books.
+- Access book details.
+- Browse books by genre.
+
+### 2. Authentication and User Roles
+The system supports two user roles:
+
+- **PATRON** - Standard library user.
+- **LIBRARIAN** - Library administrator.
+
+Protected routes use authentication and role-based authorization to restrict access to administrative operations.
+
+### 3. Borrow Tracking
+The borrow request system allows patrons to submit requests to borrow books.
+
+Features include:
+- Creating borrow requests.
+- Viewing personal borrow requests.
+- Listing all borrow requests for librarians.
+- Updating borrow request statuses.
+- Recording return dates.
+- Calculating fines for late returns.
+
+Borrow request statuses:
+
+- REQUESTED
+- APPROVED
+- BORROWED
+- RETURNED
+- OVERDUE
+- CANCELLED
+
+### 4. Late Return Fine Calculation
+
+The system uses a dedicated fine calculator to determine overdue fines.
+
+The calculation considers:
+- The book's due date.
+- The actual return date.
+- The applicable daily fine rate.
+
+On-time or early returns attract no overdue fine. Late returns are charged according to the number of overdue days and the configured daily rate.
+
+The default fine rate is Ksh 10 per overdue day.
+
+### 5. Study-Space Booking
+
+Patrons can book available library spaces.
+
+Features include:
+- Creating space bookings.
+- Viewing personal bookings.
+- Viewing all bookings through librarian administration.
+- Checking whether a space exists.
+- Validating booking time ranges.
+- Preventing overlapping confirmed bookings.
+
+The backend checks existing bookings before creating a new booking and returns a conflict response when the requested time overlaps an existing confirmed booking.
+
+Booking statuses:
+
+- CONFIRMED
+- CANCELLED
+
+### 6. Librarian Administration
+
+Librarians have access to protected administrative operations, including:
+
+- Viewing all borrow requests.
+- Updating borrow request statuses.
+- Viewing all space bookings.
+
+These operations are protected using authentication and librarian role authorization.
+
+## Database Design
+
+The database uses Prisma ORM and PostgreSQL.
+
+Important models include:
+
+- User
+- Book
+- Genre
+- BorrowRequest
+- Space
+- Booking
+
+The schema also defines the Role, BorrowStatus, and BookingStatus enums.
 
 ### Book and Genre Relationship
 
@@ -30,19 +139,24 @@ This design:
 - Allows genre information to be updated in one place.
 - Makes it easier to retrieve books together with their genres.
 
-### User Roles
+### Borrow Request Relationships
 
-The User model includes a Role enum with two values: PATRON and LIBRARIAN. The default role is PATRON, ensuring that new users receive a standard role unless specified otherwise.
+BorrowRequest is connected to User and Book through foreign keys. It also stores request status, due date, return date, and fine amount.
+
+### Space and Booking Relationships
+
+A Space can have multiple bookings, while each Booking belongs to a particular User and Space.
 
 ## Prisma Service
 
 PrismaService extends PrismaClient and implements OnModuleInit and OnModuleDestroy.
 
-The onModuleInit() method calls $connect() to establish a database connection when the NestJS module initializes. The onModuleDestroy() method disconnects from the database when the application shuts down.
+The onModuleInit() method establishes a database connection when the NestJS application starts. The onModuleDestroy() method disconnects from the database when the application shuts down.
 
 ## Database Seeding
 
 The seed script creates four genres:
+
 1. Fiction
 2. Science
 3. Technology
@@ -54,65 +168,108 @@ It also provides sixteen sample books distributed across the four genres. The sc
 
 Create a private `.env` file inside the `api/` directory using `.env.example` as a guide.
 
-Configure your PostgreSQL connection details in the private `.env` file. Never commit actual database credentials to GitHub.
+Configure your PostgreSQL connection details in the private `.env` file.
+
+**Important:** Never commit actual database credentials or other secrets to GitHub.
 
 ## Setup Instructions
 
-Open a terminal in the `api/` directory.
-
-Install dependencies:
+### 1. Clone the Repository
 
 ```bash
+git clone https://github.com/kipkiruishadrack48-lgtm/library-management-system.git
+cd library-management-system
+```
+
+### 2. Configure the Backend
+
+Open a terminal in the `api/` directory:
+
+```bash
+cd api
 npm install
 ```
 
-Generate Prisma Client:
+Create the private `.env` file and configure the PostgreSQL database connection.
+
+### 3. Generate Prisma Client
 
 ```bash
 npx prisma generate
 ```
 
-Check migration status:
+### 4. Run Database Migrations
 
 ```bash
 npx prisma migrate status
 ```
 
-Run database migrations when required:
+Apply migrations when required:
 
 ```bash
 npx prisma migrate dev
 ```
 
-Run the seed script:
+### 5. Seed the Database
 
 ```bash
 npx prisma db seed
 ```
 
-Open Prisma Studio:
-
-```bash
-npx prisma studio
-```
-
-Build the application:
-
-```bash
-npm run build
-```
-
-Start the development server:
+### 6. Start the Backend
 
 ```bash
 npm run start:dev
 ```
 
+### 7. Start the Frontend
+
+Open another terminal:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+The Vite development server will display the local frontend address in the terminal.
+
+## Testing and Build Verification
+
+Run backend tests from the `api/` directory:
+
+```bash
+npm test -- --runInBand
+```
+
+Build the backend:
+
+```bash
+npm run build
+```
+
+Build the frontend from the `client/` directory:
+
+```bash
+npm run build
+```
+
 ## Database Verification
 
-Use Prisma Studio to inspect the database.
+Use Prisma Studio to inspect the database:
 
-Expected seed data:
-- At least four genres.
-- At least fifteen books.
-- Books connected to genres through the genreId foreign key.
+```bash
+npx prisma studio
+```
+
+Verify that:
+- Genres and books are populated.
+- Books are connected to genres through the `genreId` foreign key.
+- Borrow requests are connected to users and books.
+- Spaces and bookings are correctly related.
+- Borrow statuses and fine amounts are stored correctly.
+- Booking records contain the correct date, time, and status.
+
+## Repository
+
+GitHub: https://github.com/kipkiruishadrack48-lgtm/library-management-system
