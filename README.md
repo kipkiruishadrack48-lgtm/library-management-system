@@ -2,7 +2,7 @@
 
 A full-stack Library Management System built with NestJS, Prisma ORM 7, TypeScript, PostgreSQL, React, and Vite.
 
-The system provides library catalog management, user authentication, borrow request tracking, study-space booking, late-return fine calculation, and librarian administration.
+The system provides library catalog management, user authentication, borrow request tracking, study-space booking, late-return fine calculation, book reviews, star ratings, and librarian administration.
 
 ## Technologies
 
@@ -31,20 +31,23 @@ The project is organized into backend and frontend applications.
 - `api/src/prisma/prisma.service.ts` - Manages the Prisma database connection.
 - `api/src/borrow-requests/` - Handles borrow requests, status updates, and fine calculations.
 - `api/src/bookings/` - Handles study-space bookings and booking conflict detection.
+- `api/src/reviews/` - Handles book reviews and star ratings.
 - `api/.env.example` - Provides environment variable placeholders.
 
 ### Frontend (`client/`)
 
-Contains the React application, including the library catalog, user features, and administrative interfaces.
+Contains the React application, including the library catalog, user features, book reviews, and administrative interfaces.
 
 ## Main Features
 
 ### 1. Library Catalog
+
 - View available books.
 - Access book details.
 - Browse books by genre.
 
 ### 2. Authentication and User Roles
+
 The system supports two user roles:
 
 - **PATRON** - Standard library user.
@@ -53,6 +56,7 @@ The system supports two user roles:
 Protected routes use authentication and role-based authorization to restrict access to administrative operations.
 
 ### 3. Borrow Tracking
+
 The borrow request system allows patrons to submit requests to borrow books.
 
 Features include:
@@ -114,6 +118,19 @@ Librarians have access to protected administrative operations, including:
 
 These operations are protected using authentication and librarian role authorization.
 
+### 7. Book Reviews and Star Ratings
+
+Patrons can review books and provide ratings from 1 to 5 stars.
+
+Features include:
+- Submitting a book review with a written comment.
+- Assigning a rating between 1 and 5.
+- Viewing reviews submitted for a book.
+- Displaying the average book rating.
+- Preventing users from submitting multiple reviews for the same book.
+
+The review system uses authenticated submissions and stores reviews in PostgreSQL through Prisma.
+
 ## Database Design
 
 The database uses Prisma ORM and PostgreSQL.
@@ -126,6 +143,7 @@ Important models include:
 - BorrowRequest
 - Space
 - Booking
+- Review
 
 The schema also defines the Role, BorrowStatus, and BookingStatus enums.
 
@@ -146,6 +164,10 @@ BorrowRequest is connected to User and Book through foreign keys. It also stores
 ### Space and Booking Relationships
 
 A Space can have multiple bookings, while each Booking belongs to a particular User and Space.
+
+### Review Relationships
+
+A Review is connected to a User and a Book through foreign keys. Each user can submit only one review per book. Reviews store the rating, written comment, and creation date.
 
 ## Prisma Service
 
@@ -200,11 +222,13 @@ npx prisma generate
 
 ### 4. Run Database Migrations
 
+Check migration status:
+
 ```bash
 npx prisma migrate status
 ```
 
-Apply migrations when required:
+Apply migrations in the development environment when required:
 
 ```bash
 npx prisma migrate dev
@@ -224,7 +248,7 @@ npm run start:dev
 
 ### 7. Start the Frontend
 
-Open another terminal:
+Open another terminal at the project root:
 
 ```bash
 cd client
@@ -267,9 +291,16 @@ Verify that:
 - Books are connected to genres through the `genreId` foreign key.
 - Borrow requests are connected to users and books.
 - Spaces and bookings are correctly related.
+- Reviews are connected to users and books.
 - Borrow statuses and fine amounts are stored correctly.
 - Booking records contain the correct date, time, and status.
 
 ## Repository
 
 GitHub: https://github.com/kipkiruishadrack48-lgtm/library-management-system
+
+## Documentation
+
+See `DEPLOYMENT.md` for deployment preparation, environment variables, and additional deployment instructions.
+
+See `CONTRIBUTIONS.md` for project contribution details.
