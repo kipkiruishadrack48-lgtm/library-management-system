@@ -10,6 +10,8 @@ import ReadingListPage from './pages/ReadingListPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import SpaceBookingPage from './pages/SpaceBookingPage';
+import MyBorrowRequests from './pages/MyBorrowRequests';
+import AdminDashboard from './pages/AdminDashboard';
 
 function App() {
   return (
@@ -20,6 +22,16 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/books/:id" element={<BookDetail />} />
         <Route path="/reading-list" element={<ReadingListPage />} />
+
+        <Route
+          path="/my-requests"
+          element={
+            <ProtectedRoute>
+              <MyBorrowRequests />
+            </ProtectedRoute>
+          }
+        />
+
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
 
@@ -28,6 +40,15 @@ function App() {
           element={
             <ProtectedRoute>
               <SpaceBookingPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute>
+              <AdminDashboard />
             </ProtectedRoute>
           }
         />

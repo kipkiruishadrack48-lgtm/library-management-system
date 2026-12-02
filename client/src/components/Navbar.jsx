@@ -31,8 +31,15 @@ function Navbar() {
 
         {token ? (
           <>
+            <Link to="/my-requests">My Requests</Link>
             <Link to="/booking">Space Booking</Link>
+
+            {user?.role === 'LIBRARIAN' && (
+              <Link to="/admin">Admin Dashboard</Link>
+            )}
+
             <span>{user?.name || 'Account'}</span>
+
             <button type="button" onClick={handleLogout}>
               Logout
             </button>
