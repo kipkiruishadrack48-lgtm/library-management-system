@@ -68,7 +68,14 @@ export class BookingsService {
     return this.prisma.booking.findMany({
       orderBy: { date: 'desc' },
       include: {
-        user: true,
+        user: {
+          select: {
+            id: true,
+            name: true,
+            email: true,
+            role: true,
+          },
+        },
         space: true,
       },
     });
