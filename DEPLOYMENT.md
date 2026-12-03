@@ -1,5 +1,4 @@
-﻿
-# Library Management System
+﻿# Library Management System
 
 ## Deployment Guide
 
@@ -51,11 +50,11 @@ Before running the application, install:
 
 5. Apply database migrations:
 
-   `npx prisma migrate deploy --config prisma7.config.ts`
+   `npx prisma migrate deploy --config prisma.config.ts`
 
 6. Generate the Prisma Client:
 
-   `npx prisma generate --config prisma7.config.ts`
+   `npx prisma generate --config prisma.config.ts`
 
 7. Start the backend in development mode:
 
@@ -179,7 +178,7 @@ The production application has been deployed and manually tested.
 - Frontend build: Successful.
 - Backend tests: 10 suites passed, 18 tests passed.
 
-Production URLs:
+### Production URLs
 
 - Frontend: https://library-management-system-ruby-ten.vercel.app
 - Backend: https://library-management-system-6tya.onrender.com
