@@ -1,4 +1,6 @@
+
 import { Injectable } from '@nestjs/common';
+import * as bcrypt from 'bcrypt';
 import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
@@ -36,10 +38,18 @@ export class UsersService {
   async create(data: {
     name: string;
     email: string;
+    password: string;
     role?: 'PATRON' | 'LIBRARIAN';
   }) {
+    const passwordHash = await bcrypt.hash(data.password, 10);
+
     return this.prisma.user.create({
-      data,
+      data: {
+        name: data.name,
+        email: data.email.trim().toLowerCase(),
+        passwordHash,
+        role: data.role ?? 'PATRON',
+      },
       select: {
         id: true,
         name: true,

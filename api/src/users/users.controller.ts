@@ -1,3 +1,4 @@
+
 import {
   Controller,
   Get,
@@ -12,6 +13,7 @@ import {
 } from '@nestjs/common';
 
 import { UsersService } from './users.service';
+import { CreateUserDto } from './dto/create-user.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard';
 import { Roles } from '../auth/roles.decorator';
@@ -43,14 +45,7 @@ export class UsersController {
   @Post()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('LIBRARIAN')
-  create(
-    @Body()
-    data: {
-      name: string;
-      email: string;
-      role?: 'PATRON' | 'LIBRARIAN';
-    },
-  ) {
+  create(@Body() data: CreateUserDto) {
     return this.usersService.create(data);
   }
 
