@@ -294,8 +294,12 @@ Verify that:
 - Reviews are connected to users and books.
 - Borrow statuses and fine amounts are stored correctly.
 - Booking records contain the correct date, time, and status.
+## Application Screenshots
 
-## Repository
+### Book Catalog
+
+![Library Management System Catalog](docs/screenshots/catalog.png)
+## Repository 
 
 GitHub: https://github.com/kipkiruishadrack48-lgtm/library-management-system
 
