@@ -1,4 +1,4 @@
-
+﻿
 # Library Management System
 
 ## Deployment Guide
@@ -117,44 +117,69 @@ The backend test suite currently contains:
 
 These tests cover services, controllers, database service configuration, fine calculation, and book reviews.
 
-## 8. Production Deployment Notes
+## 8. Production Deployment
 
-For production deployment:
+The application is deployed and accessible online.
 
-1. Deploy the NestJS API to a hosting platform that supports Node.js.
-2. Deploy the React frontend to a static hosting platform.
-3. Configure the production PostgreSQL database.
-4. Set the production database connection environment variables.
-5. Set the frontend `VITE_API_URL` to the deployed API URL.
-6. Configure CORS to allow requests from the deployed frontend domain.
-7. Run Prisma migrations against the production database.
-8. Build and deploy both applications.
+### Frontend — Vercel
+
+- Production URL: https://library-management-system-ruby-ten.vercel.app
+- Hosting platform: Vercel
+- Project: `library-management-system`
+- Framework: React with Vite
+- Production environment variable: `VITE_API_URL`
+
+### Backend — Render
+
+- API URL: https://library-management-system-6tya.onrender.com
+- Hosting platform: Render
+- Service: `library-management-system`
+- Root directory: `api`
+- Build command: `npm ci && npx prisma generate && npm run build`
+- Start command: `npx prisma migrate deploy && npm run start:prod`
+
+### Production Database
+
+The backend uses PostgreSQL hosted through Neon. Prisma manages the database schema and migrations.
 
 ## 9. Environment Variables
 
 ### Backend
 
-The backend requires environment variables for:
+Configure these variables in the Render service environment:
 
-- Database connection
-- JWT authentication secret
-- Application port
+- `DATABASE_URL` — PostgreSQL connection URL.
+- `DIRECT_URL` — Direct PostgreSQL connection URL for migrations.
+- `JWT_SECRET` — Secret used for authentication token signing.
 
 ### Frontend
 
-The frontend requires:
+Configure:
 
-- `VITE_API_URL` - Backend API address
+- `VITE_API_URL` — Set to `https://library-management-system-6tya.onrender.com`.
 
-Do not commit passwords, database credentials, or JWT secrets to GitHub.
+Never commit passwords, database credentials, JWT secrets, or other sensitive environment values to GitHub.
 
-## 10. Current Deployment Status
+## 10. Deployment and Verification Status
 
-The application has been tested locally.
+The production application has been deployed and manually tested.
 
-- Backend build: Successful
-- Frontend build: Successful
-- Backend tests: 10 suites passed, 18 tests passed
-- Book reviews and star ratings: Manually tested successfully
+- Backend production deployment: Successful.
+- Frontend production deployment: Successful.
+- Frontend-to-backend API connection: Verified.
+- User registration and login: Verified.
+- Book catalog and search: Verified.
+- Genre filtering: Verified.
+- Book details and reviews: Verified.
+- Borrow request submission: Verified.
+- Reading list add and remove: Verified.
+- Study-space booking: Verified.
+- Booking conflict prevention: Verified.
+- Backend build: Successful.
+- Frontend build: Successful.
+- Backend tests: 10 suites passed, 18 tests passed.
 
-Live production deployment is not yet documented as completed.
+Production URLs:
+
+- Frontend: https://library-management-system-ruby-ten.vercel.app
+- Backend: https://library-management-system-6tya.onrender.com
