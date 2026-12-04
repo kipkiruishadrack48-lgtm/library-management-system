@@ -299,6 +299,11 @@ Verify that:
 ### Book Catalog
 
 ![Library Management System Catalog](docs/screenshots/catalog.png)
+
+## Live Application
+
+- Frontend: https://library-management-system-ruby-ten.vercel.app/
+- Backend: https://library-management-system-6tya.onrender.com
 ## Repository 
 
 GitHub: https://github.com/kipkiruishadrack48-lgtm/library-management-system
