@@ -182,3 +182,13 @@ The production application has been deployed and manually tested.
 
 - Frontend: https://library-management-system-ruby-ten.vercel.app
 - Backend: https://library-management-system-6tya.onrender.com
+## 11. Troubleshooting and Issues Resolved
+
+During development and deployment, the following issues were encountered and resolved:
+
+- **Prisma configuration:** Updated the Prisma configuration filename to `prisma.config.ts` and aligned Prisma commands with the Prisma 7 configuration.
+- **Backend production startup:** Corrected the production start script to use the generated application entry point at `dist/src/main.js`.
+- **Frontend deployment routing:** Configured Vercel rewrites so direct navigation to application routes works correctly.
+- **Frontend API connection:** Configured `VITE_API_URL` to point to the deployed Render backend.
+- **Environment variable configuration:** Configured the required backend and frontend environment variables on their respective hosting platforms.
+- **Booking conflicts:** Implemented backend validation to prevent overlapping confirmed bookings for the same study space.
